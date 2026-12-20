@@ -1,31 +1,36 @@
 :root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-2: #273449;
-  --border: #334155;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
+  --bg: #0f0a17;
+  --surface: #1b1328;
+  --surface-2: #281c3a;
+  --border: #3d2c56;
+  --text: #faf5ff;
+  --muted: #b8a5d0;
   --accent: #e1306c;
   --accent-hover: #c13584;
-  --accent-soft: rgba(225, 48, 108, 0.16);
+  --accent-soft: rgba(225, 48, 108, 0.18);
+  --ig-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #833ab4 100%);
   --success: #22c55e;
   --success-soft: rgba(34, 197, 94, 0.14);
-  --warning: #f59e0b;
-  --warning-soft: rgba(245, 158, 11, 0.15);
+  --warning: #f77737;
+  --warning-soft: rgba(247, 119, 55, 0.16);
   --danger: #ef4444;
   --danger-hover: #dc2626;
   --danger-soft: rgba(239, 68, 68, 0.15);
-  --radius: 10px;
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at top right, rgba(131, 58, 180, 0.22), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(240, 148, 51, 0.14), transparent 45%),
+    var(--bg);
   color: var(--text);
   line-height: 1.45;
   font-size: 14px;
+  min-height: 100vh;
 }
 
 .app-shell {
@@ -56,6 +61,15 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(225, 48, 108, 0.35);
 }
 
 .brand-icon {
@@ -196,8 +210,9 @@ textarea:focus, input:focus { outline: none; border-color: var(--accent); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sm { padding: 5px 10px; font-size: 12px; }
 .btn-primary {
-  background: linear-gradient(135deg, #e1306c, #c13584);
+  background: var(--ig-grad);
   color: #fff;
+  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.32);
 }
 .btn-primary:hover:not(:disabled) { opacity: 0.92; }
 .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
