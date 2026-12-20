@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Instagram 1-by-1 Manual DM Sender &amp; Pacing Helper</title>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">IG</div>
+        <div>
+          <h1>Instagram 1-by-1 Manual DM Sender</h1>
+          <p class="subtitle">Auto-Copy Message + Safe Manual Pacing — No Bots, No Automation</p>
+        </div>
+      </div>
+
+      <div class="summary-bar" id="summaryBar">
+        <div class="stat-pill stat-total">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <div class="stat-pill stat-sent">
+          <span class="stat-label">Sent</span>
+          <span class="stat-value" id="statSent">0</span>
+        </div>
+        <div class="stat-pill stat-pending">
+          <span class="stat-label">Pending</span>
+          <span class="stat-value" id="statPending">0</span>
+        </div>
+        <div class="stat-pill stat-batch">
+          <span class="stat-label">Batch</span>
+          <span class="stat-value" id="statBatch">0 / 10</span>
+        </div>
+        <div class="stat-pill stat-today" id="todayPill">
+          <span class="stat-label">Today</span>
+          <span class="stat-value" id="statToday">0 / 30</span>
+        </div>
+        <div class="stat-pill stat-cooldown ready" id="cooldownPill">
+          <span class="stat-label">Pacing</span>
+          <span class="stat-value" id="statCooldown">Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card settings-bar">
+      <div class="setting-item">
+        <label for="cooldownInput">Cooldown Timer (sec)</label>
+        <input type="number" id="cooldownInput" value="30" min="0" max="600" />
+      </div>
+      <div class="setting-item">
+        <label for="batchLimitInput">Batch Break Every (DMs)</label>
+        <input type="number" id="batchLimitInput" value="10" min="1" max="100" />
+      </div>
+      <div class="setting-item">
+        <label for="dailyLimitInput">Daily Safety Limit (DMs)</label>
+        <input type="number" id="dailyLimitInput" value="30" min="1" max="300" />
+      </div>
+      <div class="setting-note">
+        <span class="badge-safe">Anti-Ban Rule</span>
+        <span>Message auto-copies to clipboard — just Paste &amp; Send in Instagram!</span>
+      </div>
+    </section>
+
+    <!-- Quick Send Next Bar (Above Contact Importer) -->
+    <section class="card quick-send-bar">
+      <div class="quick-send-info">
+        <strong>Quick 1-by-1 DM</strong>
+        <span>Auto-copies message &amp; opens the next pending Instagram account</span>
+      </div>
+      <button class="btn btn-primary quick-send-btn" id="sendNextPendingBtn">Copy &amp; Open Next</button>
+    </section>
+
+    <section class="setup-grid">
+      <div class="card panel">
+        <div class="panel-header">
+          <h2>1. Instagram Handle Importer</h2>
+          <label class="btn btn-secondary btn-sm file-btn">
+            Upload CSV
+            <input type="file" id="csvFileInput" accept=".csv,.txt,.tsv" hidden />
+          </label>
+        </div>
+        <p class="hint">
+          Paste <code>Name, @handle</code>, <code>Name, https://instagram.com/handle</code>, or <code>Name &#8677; handle</code>.
+          Duplicates are automatically skipped.
+        </p>
+        <textarea
+          id="contactPasteInput"
+          rows="7"
+          placeholder="Example:&#10;Dyu Art Cafe, @dyuartcafe&#10;Bounce Salon, https://www.instagram.com/bouncesalons/&#10;Saahi Boutique&#9;saahiboutique"
+        ></textarea>
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="importContactsBtn">Import Handles</button>
+          <button class="btn btn-ghost" id="clearPasteBtn">Clear Box</button>
+          <span class="inline-status" id="importStatus"></span>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-header">
+          <h2>2. DM Templates &amp; Rotation (<code>{name}</code>)</h2>
+          <button class="btn btn-ghost btn-sm" id="resetTemplatesBtn">Reset Default 20</button>
+        </div>
+        <p class="hint">
+          20 editable Hindi DM templates rotate automatically across accounts.
+        </p>
+        <div class="template-tabs" id="templateTabs"></div>
+        <div class="template-editors" id="templateEditors"></div>
+      </div>
+    </section>
+
+    <section class="card table-section">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <h2>3. 1-by-1 DM Queue</h2>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="sent">Sent</button>
+          </div>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search name or @handle..." />
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-secondary btn-sm" id="resetSentBtn">Reset Sent Status</button>
+          <button class="btn btn-danger btn-sm" id="clearAllBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 48px;">#</th>
+              <th style="width: 180px;">Name</th>
+              <th style="width: 165px;">Instagram Handle</th>
+              <th>Live Message Preview</th>
+              <th style="width: 100px;">Status</th>
+              <th style="width: 280px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTableBody">
+            <tr class="empty-row">
+              <td colspan="6">No accounts yet. Paste handles or upload a CSV above to begin.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast hidden" id="toastBanner">Message copied! Paste &amp; Send in Instagram.</div>
+
+  <!-- Batch Break Reminder Modal -->
+  <div class="modal-backdrop hidden" id="batchBreakModal">
+    <div class="modal-card">
+      <div class="modal-icon">&#9200;</div>
+      <h3>Batch Break Reminder</h3>
+      <p id="batchBreakMessage">
+        You have sent 10 DMs in this batch. Please take a <strong>15–20 minute break</strong> before continuing to keep your Instagram account safe.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="ackBreakBtn">Got It — Start Next Batch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Safety Limit Modal -->
+  <div class="modal-backdrop hidden" id="dailyLimitModal">
+    <div class="modal-card modal-danger">
+      <div class="modal-icon">&#9888;&#65039;</div>
+      <h3>Daily Safety Limit Reached</h3>
+      <p id="dailyLimitMessage">
+        You have already sent 30 DMs today. Sending more in one day increases the risk of Instagram action blocks.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="stopForTodayBtn">Stop for Today (Safe)</button>
+        <button class="btn btn-ghost" id="overrideDailyLimitBtn">Send Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../core/logic.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

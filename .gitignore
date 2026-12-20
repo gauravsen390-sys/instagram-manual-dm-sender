@@ -1,0 +1,6 @@
+node_modules/
+dist/
+instagram-sender-state.json
+android-app/release.keystore
+*.apk
+*.idsig

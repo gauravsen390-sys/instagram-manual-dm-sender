@@ -1,0 +1,13 @@
+{
+  "name": "instagram-manual-dm-sender",
+  "version": "1.0.0",
+  "description": "Instagram 1-by-1 Manual DM Sender & Pacing Helper (Anti-Ban Safe)",
+  "main": "src/termux-server.js",
+  "scripts": {
+    "termux": "node src/termux-server.js",
+    "test": "node --test tests/logic.test.js",
+    "build:apk": "node scripts/build-apk.mjs"
+  },
+  "author": "Priyanshu Digital Services",
+  "license": "MIT"
+}
